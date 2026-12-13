@@ -2,7 +2,7 @@
 
 A multi-agent reconnaissance system for authorised red teams: a planner decomposes a target, specialised agents gather open-source intelligence on it, and a synthesis step turns their output into a structured target profile. This is the graduation-project proposal for the MSc in Artificial Intelligence and Data Science at Queen's University, and the first working slice of it.
 
-The proposal is a four-person project: Elsayed Elmandoh (NLP and agentic AI), Mohamed Kamal (AI and offensive security), Mostafa Elofy (AI and threat intelligence) and Mohamed Zidan (AI and adversarial AI). What is built in this repository is Elsayed's slice: the orchestration, the scope validator and three passive agents. It is not the team's system, and nothing here publishes their work.
+The proposal is a four-person project: Elsayed Elmandoh (NLP and agentic AI), Mohamed Kamal (AI and offensive security), Senior Data Scientist - [LinkedIn](https://www.linkedin.com/in/mohamed-kamal-has/), Mostafa Elofy (AI and threat intelligence), AI Engineer, and Mohamed Zidan (AI and adversarial AI), Teaching Assistant at Air Defense College, MSc AI and Data Science at Queen's University - [LinkedIn](https://www.linkedin.com/in/mohamed-zidan-adc/). What is built in this repository is Elsayed's slice: the orchestration, the scope validator and three passive agents. It is not the team's system, and nothing here publishes their work.
 
 ## What runs now
 
