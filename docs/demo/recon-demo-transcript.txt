@@ -1,0 +1,21 @@
+scope: example.com, python.org (mode passive)
+agents: dns, subdomain, whois; up to 4 at once
+
+target example.com
+  dns        2 A, 1 MX, 2 NS, 2 TXT
+  subdomains 10 in certificate logs, 2 of 10 checked resolve
+  whois      RESERVED-Internet Assigned Numbers Authority | registered 1995-08-14
+  took       0.61s
+
+target python.org
+  dns        4 A, 1 MX, 4 NS, 13 TXT
+  subdomains 76 in certificate logs, 49 of 60 checked resolve
+  whois      Gandi SAS | registered 1995-03-27
+  took       1.78s
+
+target not-in-scope.example
+  refused: not-in-scope.example is outside the declared scope (example.com, python.org)
+wrote docs/profiles/example-com.md
+wrote docs/profiles/python-org.md
+wrote data/profiles.json and data/run.json
+2 profiles in 2.39s total

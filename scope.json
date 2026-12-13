@@ -1,0 +1,5 @@
+{
+  "domains": ["example.com", "python.org"],
+  "mode": "passive",
+  "note": "The two targets this run is authorised for. example.com is IANA's reserved documentation domain; python.org is the Python Software Foundation's public site. Both are queried passively only: DNS over HTTPS, certificate transparency logs, and RDAP."
+}
