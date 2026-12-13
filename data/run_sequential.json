@@ -1,0 +1,36 @@
+{
+  "scope": {
+    "domains": [
+      "example.com",
+      "python.org"
+    ],
+    "mode": "passive",
+    "blocked": []
+  },
+  "targets": [
+    "example.com",
+    "python.org"
+  ],
+  "sequential": true,
+  "concurrency": 1,
+  "total_seconds": 10.3,
+  "timings": {
+    "example.com": {
+      "agents": {
+        "dns": 0.22,
+        "subdomain": 1.17,
+        "whois": 0.06
+      },
+      "wall": 1.44
+    },
+    "python.org": {
+      "agents": {
+        "dns": 0.2,
+        "subdomain": 8.58,
+        "whois": 0.08
+      },
+      "wall": 8.86
+    }
+  },
+  "blocked": []
+}

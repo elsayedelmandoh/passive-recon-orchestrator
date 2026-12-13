@@ -1,0 +1,227 @@
+{
+  "profiles": [
+    {
+      "target": "example.com",
+      "generated_at": "2026-12-13T16:49:00+02:00",
+      "mode": "passive",
+      "dns": {
+        "A": [
+          "172.66.147.243",
+          "104.20.23.154"
+        ],
+        "AAAA": [
+          "2606:4700:10::ac42:93f3",
+          "2606:4700:10::6814:179a"
+        ],
+        "MX": [
+          "0 ."
+        ],
+        "NS": [
+          "elliott.ns.cloudflare.com.",
+          "hera.ns.cloudflare.com."
+        ],
+        "TXT": [
+          "v=spf1 -all",
+          "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+        ]
+      },
+      "addresses": [
+        "104.20.23.154",
+        "172.66.147.243",
+        "2606:4700:10::6814:179a",
+        "2606:4700:10::ac42:93f3"
+      ],
+      "mail_hosts": [
+        ""
+      ],
+      "registration": {
+        "registrar": "RESERVED-Internet Assigned Numbers Authority",
+        "events": {
+          "registration": "1995-08-14",
+          "expiration": "2027-08-13",
+          "last changed": "2026-08-14",
+          "last update of RDAP database": "2026-12-13"
+        },
+        "status": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ]
+      },
+      "subdomains": {
+        "found": 9,
+        "checked": 9,
+        "resolved": [
+          "m.testexample.com",
+          "www.example.com"
+        ],
+        "source": "crt.sh certificate transparency"
+      },
+      "correlation": {
+        "nameservers_in_both_sources": [
+          "elliott.ns.cloudflare.com",
+          "hera.ns.cloudflare.com"
+        ],
+        "nameservers_only_in_dns": [],
+        "nameservers_only_in_whois": []
+      },
+      "errors": []
+    },
+    {
+      "target": "python.org",
+      "generated_at": "2026-12-13T16:49:09+02:00",
+      "mode": "passive",
+      "dns": {
+        "A": [
+          "151.101.0.223",
+          "151.101.64.223",
+          "151.101.128.223",
+          "151.101.192.223"
+        ],
+        "AAAA": [
+          "2a04:4e42:600::223",
+          "2a04:4e42:200::223",
+          "2a04:4e42::223",
+          "2a04:4e42:400::223"
+        ],
+        "MX": [
+          "50 mail.python.org."
+        ],
+        "NS": [
+          "ns-2046.awsdns-63.co.uk.",
+          "ns-981.awsdns-58.net.",
+          "ns-484.awsdns-60.com.",
+          "ns-1134.awsdns-13.org."
+        ],
+        "TXT": [
+          "anthropic-domain-verification-x3xt87=cFLP3aL71pAYPZLQR7JKvRhcF",
+          "v=spf1 mx ip4:188.166.95.178/32 ip6:2a03:b0c0:2:d0::71:1 include:stspg-customer.com include:_spf.google.com include:mailgun.org ~all",
+          "_globalsign-domain-verification=B57sRQpmte4G4w-gavZbVNmmNsMxGp5kcL19UP2599",
+          "twilio-domain-verification=1c295667813cc0aaae819ed7657818f8",
+          "MS=73147F1EC0843C399CF17F586EC6B8EAF8C57961",
+          "status-page-domain-verification=9y2klhzbxsgk",
+          "google-site-verification=QALZObrGl2OVG8lWUE40uVSMCAka316yADn9ZfCU5OA",
+          "google-site-verification=9852CbTRhQ51-9gCUayPbGYqJeBle_MXLb6E4AL_qQk",
+          "openai-domain-verification=dv-VgeNijVDgW7g56UZyGIVyKNr",
+          "libera-1298aas",
+          "888acb5757da46ad83b7e341ec544c64",
+          "google-site-verification=dqhMiMzpbkSyEhgjGKyEOMlEg2tF0MSHD7UN-MYfD-M",
+          "google-site-verification=w3b8mU3wU6cZ8uSrj3E_5f1frPejJskDpSp_nMWJ99o"
+        ]
+      },
+      "addresses": [
+        "151.101.0.223",
+        "151.101.128.223",
+        "151.101.192.223",
+        "151.101.64.223",
+        "2a04:4e42:200::223",
+        "2a04:4e42:400::223",
+        "2a04:4e42:600::223",
+        "2a04:4e42::223"
+      ],
+      "mail_hosts": [
+        "mail.python.org"
+      ],
+      "registration": {
+        "registrar": "Gandi SAS",
+        "events": {
+          "transfer": "2013-06-15",
+          "expiration": "2033-03-28",
+          "registration": "1995-03-27",
+          "last changed": "2026-08-12",
+          "last update of RDAP database": "2026-12-13"
+        },
+        "status": [
+          "client transfer prohibited"
+        ]
+      },
+      "subdomains": {
+        "found": 76,
+        "checked": 60,
+        "resolved": [
+          "africa.python.org",
+          "analytics.python.org",
+          "api.wiki.python.org",
+          "blog.python.org",
+          "bugs.python.org",
+          "buildbot.python.org",
+          "calendario.es.python.org",
+          "chat.uk.python.org",
+          "cheeseshop.python.org",
+          "cla.python.org",
+          "community.uk.python.org",
+          "comunidad.es.python.org",
+          "comunidades.es.python.org",
+          "console.python.org",
+          "devguide.python.org",
+          "discuss.python.org",
+          "diversity.python.org",
+          "docs.python.org",
+          "documentos-asociacion.es.python.org",
+          "donate.python.org",
+          "downloads.python.org",
+          "education.python.org",
+          "es.python.org",
+          "hacktoberfest.es.python.org",
+          "hg.es.python.org",
+          "hg.python.org",
+          "jobs.python.org",
+          "legacy.python.org",
+          "lists.es.python.org",
+          "mail.python.org",
+          "membership.uk.python.org",
+          "memory.python.org",
+          "openbadges.es.python.org",
+          "packages.python.org",
+          "packaging.python.org",
+          "peps.python.org",
+          "pl.python.org",
+          "planet.python.org",
+          "planetpython.org",
+          "policies.python.org",
+          "pycon-archive.python.org",
+          "pypi.python.org",
+          "speed.python.org",
+          "status.python.org",
+          "svn.python.org",
+          "testpypi.python.org",
+          "translations.python.org",
+          "typing.python.org",
+          "tzdata.python.org"
+        ],
+        "source": "crt.sh certificate transparency"
+      },
+      "correlation": {
+        "nameservers_in_both_sources": [
+          "ns-1134.awsdns-13.org",
+          "ns-2046.awsdns-63.co.uk",
+          "ns-484.awsdns-60.com",
+          "ns-981.awsdns-58.net"
+        ],
+        "nameservers_only_in_dns": [],
+        "nameservers_only_in_whois": []
+      },
+      "errors": []
+    }
+  ],
+  "timings": {
+    "example.com": {
+      "agents": {
+        "dns": 0.22,
+        "subdomain": 1.17,
+        "whois": 0.06
+      },
+      "wall": 1.44
+    },
+    "python.org": {
+      "agents": {
+        "dns": 0.2,
+        "subdomain": 8.58,
+        "whois": 0.08
+      },
+      "wall": 8.86
+    }
+  },
+  "sequential": true,
+  "blocked": []
+}

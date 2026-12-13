@@ -1,53 +1,68 @@
 # recon-on-cyber-target
 
-The proposal and full design for a multi-agent reconnaissance system: a planner agent decomposes a target, seven specialised agents gather open-source intelligence on it, and a synthesis agent turns their output into a structured target profile. It is the graduation-project proposal for the MSc in Artificial Intelligence and Data Science at Queen's University.
+A multi-agent reconnaissance system for authorised red teams: a planner decomposes a target, specialised agents gather open-source intelligence on it, and a synthesis step turns their output into a structured target profile. This is the graduation-project proposal for the MSc in Artificial Intelligence and Data Science at Queen's University, and the first working slice of it.
 
-The repository holds the definition. There is no code yet.
+The proposal is a four-person project: Elsayed Elmandoh (NLP and agentic AI), Mohamed Kamal (AI and offensive security), Mostafa Elofy (AI and threat intelligence) and Mohamed Zidan (AI and adversarial AI). What is built in this repository is Elsayed's slice: the orchestration, the scope validator and three passive agents. It is not the team's system, and nothing here publishes their work.
 
-## What is in the repository
+## What runs now
+
+```bash
+python -m recon.cli --scope scope.json --target example.com --target python.org
+```
+
+- **Scope validator.** Every target is checked against `scope.json` before a single query goes out. A target outside it is refused and logged, not queried.
+- **Three passive agents**, one source each: DNS records (A, AAAA, MX, NS, TXT) through DNS over HTTPS; subdomains from certificate transparency logs at crt.sh, then a resolution check on what it finds; registration data (registrar, dates, nameservers, status) through RDAP.
+- **Synthesis.** The agents' typed output is merged into one profile, and the sources are cross-checked against each other: which nameservers DNS and RDAP both report, which subdomains actually resolve.
+- **Output.** `data/profiles.json`, a markdown profile per target in `docs/profiles/`, and `data/run.json` with the timings.
+
+The agents run concurrently under the design's cap of four at a time.
+
+## The result
+
+One passive run over two public targets, 2.39 seconds in total:
+
+| Target | DNS answers | Names in certificate logs | Of those checked, resolving | Registrar | Registered |
+| --- | --- | --- | --- | --- | --- |
+| example.com | 9 | 10 | 2 of 10 | Internet Assigned Numbers Authority (reserved) | 1995-08-14 |
+| python.org | 26 | 76 | 49 of 60 | Gandi SAS | 1995-03-27 |
+
+Both targets' nameservers match across DNS and RDAP, which is the cross-check the synthesis step exists to do. The run also refuses `not-in-scope.example` before any query, which is the scope guard doing its job.
+
+The full output, with every record and every timing, is in [docs/results.md](docs/results.md), written by `scripts/report.py` from the run's own JSON.
+
+## The figure
+
+![What the passive sources returned, and what each agent cost in time](docs/figures/recon.png)
+
+Left: DNS answers, names found in certificate logs, and how many of those resolve, per target. Right: the seconds each agent took. Drawn from `data/profiles.json` and `data/run.json`.
+
+## The demo
+
+`docs/demo/recon-demo.mp4` is an 8.2-second silent capture of the run, rendered from the run's own output, with the transcript beside it in `docs/demo/recon-demo-transcript.txt`.
+
+## Layout
 
 | Path | What it is |
 | --- | --- |
-| `docs/01-project-definition/01-problem.md` to `07-constraints.md` | The problem, goal, related work, research notes, data sources, proposed solution and the constraints the system must work under |
-| `docs/01-project-definition/08-architecture.md` | The component breakdown, the data flow and the architecture decisions |
-| `docs/01-project-definition/09-stack.md`, `10-structure.md`, `11-workflow.md` | The stack with versions, the repository layout, the working method |
-| `docs/01-project-definition/12-timeline.md` | The 98-line timeline |
-| `docs/01-project-definition/13-references.md` | The reference list |
-| `docs/01-project-definition/14-proposal.md`, `14-proposal.pdf` | The proposal: team, executive summary, approach, data strategy, evaluation |
-
-## What the design commits to
-
-| Commitment | Value | Where it is written |
-| --- | --- | --- |
-| Sources queried at runtime | 8 public sources: crt.sh, Shodan, Censys, VirusTotal, whois and ipwhois, dnspython, the GitHub search API, Hunter.io | `05-dataset.md` |
-| Agents | A planner, 7 specialised sub-agents, a synthesis agent | `06-solution.md` |
-| Default mode | Passive only; active probing behind an explicit flag and a scope confirmation | `07-constraints.md` |
-| Run time | Under 10 minutes for a full passive run on a standard domain | `07-constraints.md` |
-| Concurrency | At most 4 sub-agents at once | `08-architecture.md` |
-| Evaluation | 85% or better recall against manually built ground truth on 5 authorised targets | `14-proposal.md` |
-| Out of scope | No exploitation, no payloads, no post-exploitation, no personal data stored beyond the target profile | `07-constraints.md` |
-
-Every number in that table is a target the proposal sets itself. None of them has been measured, because nothing has been built.
-
-## The system as written
-
-![The reconnaissance system as written in the project definition](docs/figures/architecture.png)
-
-The figure redraws `08-architecture.md`, box for box: the target and scope entering a scope validator, the planner's ReAct loop fanning out to the seven sub-agents with the tool each one owns, the synthesis agent merging and scoring what comes back, and the three output files. It is the design. No box in it runs.
-
-## What it actually did
-
-- Wrote the design: 1,156 lines across 15 documents, including the constraints the system has to respect (scope enforcement, passive by default, per-source rate limits, structured outputs, a reasoning trace, documented authorisation for every test target) and a timeline.
-- Wrote the proposal around it: 179 lines covering the team, the executive summary, the approach, the data strategy and the evaluation plan.
-
-It did not write the system. There is no planner, no sub-agent, no scope validator and no synthesiser in the repository, and `.gitignore` is the only file that is not documentation.
+| `recon/scope.py` | The scope validator and its `OutOfScopeError` |
+| `recon/agents/dns_records.py` | DNS agent, over DNS over HTTPS |
+| `recon/agents/subdomains.py` | Subdomain agent: crt.sh, then a resolution check |
+| `recon/agents/rdap.py` | Registration agent, over RDAP |
+| `recon/synthesis.py` | Merge, cross-check, render the profile |
+| `recon/cli.py` | Runs the agents against the scope, writes the profiles and the run log |
+| `scripts/report.py` | Builds `docs/results.md` and the figure from the run's JSON |
+| `scripts/make_demo_video.py` | Renders the run's output as the demo video |
+| `scope.json` | The targets this run is authorised for, and the mode |
+| `docs/01-project-definition/` | The original design, unchanged |
 
 ## Known limits
 
-- The evaluation design needs 5 authorised targets with hand-built ground-truth profiles. Those targets are not listed, and the recall figure is a goal, not a result.
-- Four of the eight sources (Shodan, Censys, VirusTotal, Hunter.io) need API keys, and the design says keys live in a `.env` file. No key handling is implemented, so what the free tiers allow is untested.
-- The planner and the synthesiser are specified as local Llama 3.1 8B or Qwen 2.5 7B through Ollama on a CPU-only laptop. Whether that reasoning quality is enough to plan recon is untested.
-- No demo video, because nothing runs.
+- **No planner model.** The design specifies a ReAct loop over a local Llama 3.1 8B or Qwen 2.5 7B planner. This build has a fixed three-agent pipeline and calls no model, so nothing here tests whether a small local model can plan recon.
+- **Three of the eight sources.** Shodan, Censys, VirusTotal, the GitHub search API and Hunter.io are not implemented; four of those need API keys the design stores in `.env`.
+- **No recall figure.** The proposal's 85% recall target needs hand-built ground truth on five authorised targets. There is no ground truth here, so the run reports counts and cross-source agreement, not recall.
+- **Two public targets, not engagement targets.** example.com is IANA's reserved documentation domain and python.org is the Python Software Foundation's site. Both were queried passively only: DNS, certificate transparency and RDAP, no probing.
+- **crt.sh rate-limits.** The subdomain agent retries, and a run where it gives up records the error rather than a zero.
+- **The resolution check is capped** at 60 names per target, so a large domain is sampled, not fully resolved.
 
 ## Author
 

@@ -1,0 +1,44 @@
+{
+  "scope": {
+    "domains": [
+      "example.com",
+      "python.org"
+    ],
+    "mode": "passive",
+    "blocked": [
+      "not-in-scope.example"
+    ]
+  },
+  "targets": [
+    "example.com",
+    "python.org",
+    "not-in-scope.example"
+  ],
+  "sequential": false,
+  "concurrency": 4,
+  "total_seconds": 2.39,
+  "timings": {
+    "example.com": {
+      "agents": {
+        "dns": 0.21,
+        "subdomain": 0.6,
+        "whois": 0.2
+      },
+      "wall": 0.61
+    },
+    "python.org": {
+      "agents": {
+        "dns": 0.25,
+        "subdomain": 1.61,
+        "whois": 0.08
+      },
+      "wall": 1.78
+    }
+  },
+  "blocked": [
+    {
+      "target": "not-in-scope.example",
+      "reason": "not-in-scope.example is outside the declared scope (example.com, python.org)"
+    }
+  ]
+}
