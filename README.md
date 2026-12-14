@@ -1,8 +1,10 @@
-# recon-on-cyber-target
+# passive-recon-orchestrator
 
-A multi-agent reconnaissance system for authorised red teams: a planner decomposes a target, specialised agents gather open-source intelligence on it, and a synthesis step turns their output into a structured target profile. This is the graduation-project proposal for the MSc in Artificial Intelligence and Data Science at Queen's University, and the first working slice of it.
+The orchestration slice of a multi-agent reconnaissance system: a scope validator, passive DNS, certificate-transparency and RDAP agents, and a synthesis step that cross-checks them. Every target is checked against `scope.json` first, and anything outside it is refused before a single query goes out.
 
-The proposal is a four-person project: Elsayed Elmandoh (NLP and agentic AI), Mohamed Kamal (AI and offensive security), Senior Data Scientist - [LinkedIn](https://www.linkedin.com/in/mohamed-kamal-has/), Mostafa Elofy (AI and threat intelligence), AI Engineer, and Mohamed Zidan (AI and adversarial AI), Teaching Assistant at Air Defense College, MSc AI and Data Science at Queen's University - [LinkedIn](https://www.linkedin.com/in/mohamed-zidan-adc/). What is built in this repository is Elsayed's slice: the orchestration, the scope validator and three passive agents. It is not the team's system, and nothing here publishes their work.
+Stack: Python 3.10, standard library only (`urllib`, `json`, `concurrent.futures`), DNS over HTTPS, certificate transparency logs at crt.sh, RDAP.
+
+The wider project is a four-person MSc project in Artificial Intelligence and Data Science at Queen's University: Elsayed Elmandoh (NLP and agentic AI), Mohamed Kamal (AI and offensive security), Senior Data Scientist - [LinkedIn](https://www.linkedin.com/in/mohamed-kamal-has/), Mostafa Elofy (AI and threat intelligence), AI Engineer, and Mohamed Zidan (AI and adversarial AI), Teaching Assistant at Air Defense College, MSc AI and Data Science at Queen's University - [LinkedIn](https://www.linkedin.com/in/mohamed-zidan-adc/). What is built in this repository is Elsayed's slice: the orchestration, the scope validator and three passive agents. It is not the team's system, and nothing here publishes their work.
 
 ## What runs now
 
