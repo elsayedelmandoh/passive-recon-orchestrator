@@ -4,7 +4,7 @@ The orchestration slice of a multi-agent reconnaissance system: a scope validato
 
 Stack: Python 3.10, standard library only (`urllib`, `json`, `concurrent.futures`), DNS over HTTPS, certificate transparency logs at crt.sh, RDAP.
 
-The wider project is a four-person MSc project in Artificial Intelligence and Data Science at Queen's University: Elsayed Elmandoh (NLP and agentic AI), Mohamed Kamal (AI and offensive security), Senior Data Scientist - [LinkedIn](https://www.linkedin.com/in/mohamed-kamal-has/), Mostafa Elofy (AI and threat intelligence), AI Engineer, and Mohamed Zidan (AI and adversarial AI), Teaching Assistant at Air Defense College, MSc AI and Data Science at Queen's University - [LinkedIn](https://www.linkedin.com/in/mohamed-zidan-adc/). What is built in this repository is Elsayed's slice: the orchestration, the scope validator and three passive agents. It is not the team's system, and nothing here publishes their work.
+The wider project is a four-person MSc project in Artificial Intelligence and Data Science at Queen's University: Elsayed Elmandoh, NLP and agentic AI engineer; Mohamed Kamal, Senior Data Scientist; Mostafa Elofy, AI Engineer; Mohamed Zidan, Teaching Assistant at Air Defense College. What is built in this repository is Elsayed's slice: the orchestration, the scope validator and three passive agents. It is not the team's system, and nothing here publishes their work.
 
 ## What runs now
 
