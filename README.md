@@ -6,6 +6,10 @@ Stack: Python 3.10, standard library only (`urllib`, `json`, `concurrent.futures
 
 The wider project is a four-person MSc project in Artificial Intelligence and Data Science at Queen's University: Elsayed Elmandoh, NLP and agentic AI engineer; Mohamed Kamal, Senior Data Scientist; Mostafa Elofy, AI Engineer; Mohamed Zidan, Teaching Assistant at Air Defense College. What is built in this repository is Elsayed's slice: the orchestration, the scope validator and three passive agents. It is not the team's system, and nothing here publishes their work.
 
+## Demo
+
+Also on YouTube: [passive-recon-orchestrator - passive recon demo](https://youtu.be/NStMIq52UoQ).
+
 ## What runs now
 
 ```bash
