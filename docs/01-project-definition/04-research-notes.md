@@ -17,7 +17,7 @@
 
 ### on multi-agent architectures
 
-- **crewai** vs **langgraph**: crewai is faster to prototype with role-based agents; langgraph gives finer control over state transitions and is better for complex conditional workflows. for a graduation project, crewai for v1, langgraph for v2 is a reasonable roadmap.
+- **crewai** vs **langgraph**: crewai is faster to prototype with role-based agents; langgraph gives finer control over state transitions and is better for complex conditional workflows. for a first build, crewai for v1 and langgraph for v2 is a reasonable roadmap.
 - shared memory between sub-agents is critical. without it, the dns agent and the subdomain agent duplicate work and miss cross-source correlations.
 - tool call failure handling is non-trivial: api rate limits, network timeouts, and empty results all need graceful degradation paths. the planner must not stall on a failed sub-agent.
 

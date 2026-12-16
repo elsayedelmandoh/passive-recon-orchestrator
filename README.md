@@ -4,7 +4,7 @@ The orchestration slice of a multi-agent reconnaissance system: a scope validato
 
 Stack: Python 3.10, standard library only (`urllib`, `json`, `concurrent.futures`), DNS over HTTPS, certificate transparency logs at crt.sh, RDAP.
 
-The wider project is a four-person MSc project in Artificial Intelligence and Data Science at Queen's University: Elsayed Elmandoh, NLP and agentic AI engineer; Mohamed Kamal, Senior Data Scientist; Mostafa Elofy, AI Engineer; Mohamed Zidan, Teaching Assistant at Air Defense College. What is built in this repository is Elsayed's slice: the orchestration, the scope validator and three passive agents. It is not the team's system, and nothing here publishes their work.
+This is an unfinished project. The design in `docs/01-project-definition/` describes a wider multi-agent reconnaissance system; what was actually built is the orchestration slice: the scope validator, three passive agents and the synthesis step. The rest of the design was never implemented, and Known limits below says exactly where it stops.
 
 ## Demo
 
@@ -65,7 +65,7 @@ Left: DNS answers, names found in certificate logs, and how many of those resolv
 
 - **No planner model.** The design specifies a ReAct loop over a local Llama 3.1 8B or Qwen 2.5 7B planner. This build has a fixed three-agent pipeline and calls no model, so nothing here tests whether a small local model can plan recon.
 - **Three of the eight sources.** Shodan, Censys, VirusTotal, the GitHub search API and Hunter.io are not implemented; four of those need API keys the design stores in `.env`.
-- **No recall figure.** The proposal's 85% recall target needs hand-built ground truth on five authorised targets. There is no ground truth here, so the run reports counts and cross-source agreement, not recall.
+- **No recall figure.** The original design's 85% recall target needs hand-built ground truth on five authorised targets. There is no ground truth here, so the run reports counts and cross-source agreement, not recall.
 - **Two public targets, not engagement targets.** example.com is IANA's reserved documentation domain and python.org is the Python Software Foundation's site. Both were queried passively only: DNS, certificate transparency and RDAP, no probing.
 - **crt.sh rate-limits.** The subdomain agent retries, and a run where it gives up records the error rather than a zero.
 - **The resolution check is capped** at 60 names per target, so a large domain is sampled, not fully resolved.

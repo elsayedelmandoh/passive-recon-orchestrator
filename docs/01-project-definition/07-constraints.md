@@ -21,7 +21,7 @@
 ## technical constraints
 
 - all api keys stored in `.env` file, never hardcoded, never committed to git
-- python 3.10+ required (match queen's university lab environment if applicable)
+- python 3.10+ required (a standard developer laptop is enough)
 - must run on a standard developer laptop (no gpu required - llm inference runs locally via ollama, cpu-only)
 - latency target: < 10 minutes for a full passive recon run on a standard domain
 - context window management: no single llm call should exceed 60% of the model's context window

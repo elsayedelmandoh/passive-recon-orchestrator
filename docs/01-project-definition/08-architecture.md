@@ -99,6 +99,6 @@ user input
 |----------|--------|-----------|
 | inter-agent communication | shared pydantic context object | type-safe, no free-text ambiguity |
 | concurrency model | asyncio + semaphore (max 4) | respects api rate limits, prevents cascade failures |
-| llm for planner | ollama (local, cpu inference) | no gpu required, university laptop compatible |
+| llm for planner | ollama (local, cpu inference) | no gpu required, runs on a standard laptop |
 | sub-agent isolation | each agent is a pure function | testable independently, easy to swap out sources |
 | output format | json (machine) + markdown (human) | covers both downstream automation and analyst use |

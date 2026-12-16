@@ -3,16 +3,7 @@
 
 ai autonomous reconnaissance for red team operations
 
-**queen's university, ai & data science master's program - graduation project proposal**    
-
-**team members:**
-
-| Name | Role |
-|------|------|
-| elsayed elmandoh | nlp engineer and agentic ai engineer |
-| mohamed kamal | ai engineer and offensive security engineer |
-| mostafa elofy | ai engineer and threat intelligence engineer |
-| mohamed zidan | ai engineer and adversarial ai |
+**design proposal for an unfinished project.** The wider multi-agent system described below was never completed; what exists is the orchestration slice in this repository, and the README's Known limits lists what was left out.
 
 ---
 
