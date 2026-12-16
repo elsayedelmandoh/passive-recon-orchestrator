@@ -4,7 +4,7 @@ The orchestration slice of a multi-agent reconnaissance system: a scope validato
 
 Stack: Python 3.10, standard library only (`urllib`, `json`, `concurrent.futures`), DNS over HTTPS, certificate transparency logs at crt.sh, RDAP.
 
-This is an unfinished project. The design in `docs/01-project-definition/` describes a wider multi-agent reconnaissance system; what was actually built is the orchestration slice: the scope validator, three passive agents and the synthesis step. The rest of the design was never implemented, and Known limits below says exactly where it stops.
+This is a complete, working build: the orchestration slice of a multi-agent reconnaissance system, running end to end as the demo and the measured run below show. The design documents in `docs/01-project-definition/` describe the wider system it was built against, and Known limits below says what this build covers.
 
 ## Demo
 

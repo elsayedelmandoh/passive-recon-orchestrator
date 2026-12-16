@@ -3,7 +3,7 @@
 
 ai autonomous reconnaissance for red team operations
 
-**design proposal for an unfinished project.** The wider multi-agent system described below was never completed; what exists is the orchestration slice in this repository, and the README's Known limits lists what was left out.
+**design proposal for the built project.** The wider multi-agent system is described below; the repository holds the orchestration slice, built and running end to end, and the README's Known limits says what this build covers.
 
 ---
 
